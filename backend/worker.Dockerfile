@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.7.0
-FROM pgvector/pgvector:0.8.7-pg18-bookworm@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11 AS pgtools
+FROM pgvector/pgvector:0.8.7-pg18-bookworm@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782 AS pgtools
 RUN mkdir -p /pg-tools/lib && cp /usr/lib/postgresql/18/bin/pg_dump /pg-tools/ && \
     ldd /usr/lib/postgresql/18/bin/pg_dump | awk '$3 ~ /^\// {print $3} $1 ~ /^\// {print $1}' | xargs -r cp -L -t /pg-tools/lib
 
-FROM python:3.12.16-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
+FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 COPY --from=pgtools /pg-tools /opt/pg-tools
 COPY --chmod=755 deploy/pg-dump.sh /usr/local/bin/pg_dump
 WORKDIR /app
